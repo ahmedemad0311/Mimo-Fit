@@ -1,31 +1,177 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mimo Fit</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="mimo-kit.css"><script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script><script src="mimo-kit.js"></script><style>:root{--ac:#f97316;--ac2:#eab308}
-.hero{padding:40px 0;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}@media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center}}
-.ring{width:190px;height:190px;position:relative;margin:auto}.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:14;stroke-linecap:round}.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.ring b{font-size:2rem;display:block}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;transition:.2s}.day:hover,.day.on{border-color:var(--ac);background:#f9731614}.day.today{box-shadow:0 0 0 2px var(--ac2)}.day small{display:block;color:var(--mut)}.day.dn{background:linear-gradient(135deg,#f9731633,#eab30833)}
-.ex{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line)}.ex:last-child{border:0}.ex input{width:22px;height:22px;accent-color:var(--ac)}.ex.dn b{text-decoration:line-through;opacity:.5}
-#tm{font-size:3.4rem;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}.mt{display:flex;gap:10px;align-items:center;margin:8px 0}.mt span{width:70px}.pb{flex:1;height:10px;border-radius:9px;background:var(--bg2);overflow:hidden}.pb i{display:block;height:100%;transition:.6s}
-canvas{width:100%;height:170px}.meal{display:flex;gap:8px}.meal input:first-child{flex:2}
-</style></head><body>
-<div class="nav"><div class="wrap"><div class="logo">🔥 Mimo Fit</div><ul><li><a href="#pl">الخطة</a></li><li><a href="#tr">تايمر</a></li><li><a href="#cal">السعرات</a></li><li><a href="#pg">التقدم</a></li></ul><a class="back" href="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">← البورتفوليو</a></div></div>
-<div class="wrap"><section class="hero"><div class="rev"><span class="tag">تمرينك اليومي</span><h1>اتحرك. <span style="color:var(--ac)">كل يوم.</span></h1><p class="mut" style="margin-top:10px">خطة أسبوعية، تايمر تمرين، عداد سعرات وتتبع تقدمك. بتتحفظ في متصفحك.</p><br><div id="streak" class="tag" style="font-size:1rem"></div></div><div class="ring rev"><svg width="190" height="190"><circle cx="95" cy="95" r="82" stroke="#262c3f"/><circle id="rg" cx="95" cy="95" r="82" stroke="url(#gr)" stroke-dasharray="515" stroke-dashoffset="515" style="transition:1s"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#eab308"/></linearGradient></defs></svg><div class="c"><div><b id="rp">0%</b><small class="mut">إنجاز اليوم</small></div></div></div></section>
-<section class="sec" id="pl"><h2>📅 الخطة الأسبوعية</h2><div class="days" id="ds"></div><div class="card" style="margin-top:16px"><h2 id="dt" style="font-size:1.2rem"></h2><div id="el"></div></div></section>
-<section class="sec grid g2"><div class="card rev" id="tr"><h2>⏱️ تايمر التمرين</h2><div id="tm">00:30</div><div class="row" style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap"><button class="btn" id="tb" onclick="tt()">▶ ابدأ</button><button class="btn ghost" onclick="tset(30)">30ث</button><button class="btn ghost" onclick="tset(60)">60ث</button><button class="btn ghost" onclick="tset(120)">دقيقتين</button></div></div>
-<div class="card rev" id="cal"><h2>🍽️ السعرات</h2><div class="mt"><span>سعرات</span><div class="pb"><i id="cb" style="background:linear-gradient(90deg,#f97316,#eab308)"></i></div><b id="ct"></b></div><div class="meal"><input id="mn" placeholder="الوجبة"><input id="mc" type="number" placeholder="سعرات"><button class="btn sm" onclick="am()">+</button></div><div id="ml" style="margin-top:10px"></div></div></section>
-<section class="sec" id="pg"><div class="card rev"><h2>📈 تمارينك آخر 7 أيام</h2><canvas id="ch"></canvas></div></section></div><div class="foot">Mimo Fit · صنع Ahmed Qunana</div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<title>تمرين · Mimo</title>
+<meta name="description" content="خطة تمارين أسبوعية: جدول أيام، تايمر لكل تمرين، عدّاد سعرات وتتبع تقدمك — وكل ده بيتحفظ في متصفحك.">
+<script src="https://ahmedemad0311.github.io/Mimo-Assets/mimo-intro.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--p:#141419;--ln:#26262e;--ink:#eceff2;--dim:#9aa1a9;--ac:#ff4757;--ac2:#ffa53b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:18px 16px 78px;max-width:1080px;margin:0 auto}
+header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0;font-weight:900;letter-spacing:-.5px}
+.en{color:var(--ac);font-weight:800;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.lead{color:var(--dim);font-size:.9rem;line-height:1.7;margin:8px 0 20px;max-width:60ch}
+.panel{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:14px}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.phead h2{font-size:.95rem;margin:0;font-weight:800}
+.line{flex:1;height:1px;background:var(--ln)}
+.idx{color:var(--dim);font-size:.7rem;letter-spacing:1px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#0a0a0f;touch-action:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font-family:inherit;font-size:.82rem;font-weight:700;color:var(--ink);background:#1b1b22;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;cursor:pointer}
+button.on,button:hover{border-color:var(--ac);color:#fff}
+input[type=range]{accent-color:var(--ac);width:100%}
+input[type=text],input[type=number]{font-family:inherit;background:#101016;color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:.9rem;width:100%}
+label{font-size:.78rem;color:var(--dim);display:block;margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.kpi{background:#101016;border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--dim)}
+footer{margin-top:22px;color:var(--dim);font-size:.72rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mute{position:fixed;left:14px;bottom:14px;z-index:5}
+@media(max-width:520px){body{padding:14px 12px 78px}}
+</style>
+</head>
+<body>
+<header><h1>تمرين</h1><span class="en">MIMO FIT</span></header>
+<p class="lead">خطة تمارين أسبوعية: جدول أيام، تايمر لكل تمرين، عدّاد سعرات وتتبع تقدمك، وكل ده بيتحفظ في متصفحك.</p>
+<div id="prog" style="position:fixed;top:0;right:0;height:3px;width:0;z-index:9;background:linear-gradient(90deg,var(--ac),var(--ac2))"></div>
+
+<section class="panel">
+  <div class="phead"><h2>خطة الأسبوع</h2><span class="line"></span><span class="idx">01</span></div>
+  <div id="days" class="row"></div>
+  <div id="list" style="margin-top:12px"></div>
+</section>
+<section class="panel">
+  <div class="phead"><h2>التايمر</h2><span class="line"></span><span class="idx">02</span></div>
+  <div class="row">
+    <button id="tb" class="on">▶ ابدأ</button>
+    <button id="t30">٣٠ث</button>
+    <button id="t60">٦٠ث</button>
+    <button id="t120">دقيقتين</button>
+    <button id="tstop">وقّف</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="tt">٠:٠٠</b><span>الوقت</span></div>
+    <div class="kpi"><b id="kc">٠</b><span>سعرات النهاردة</span></div>
+    <div class="kpi"><b id="kp">٠٪</b><span>تقدم اليوم</span></div>
+    <div class="kpi"><b id="kw">٠</b><span>تمارين خلصت</span></div>
+  </div>
+  <p id="msg" style="color:var(--dim);font-size:.78rem;line-height:1.8;margin:10px 0 0">اختار اليوم، دوس على التمرين عشان يتعلّم خلص، وشغّل التايمر. كل حاجة بتتحفظ في المتصفح.</p>
+</section>
+<style>
+.day{padding:8px 12px}
+.ex{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#101016;cursor:pointer}
+.ex.done{border-color:rgba(61,220,151,.6);background:rgba(61,220,151,.08)}
+.ex b{font-size:.86rem}
+.ex span{font-size:.75rem;color:var(--dim)}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+</style>
+
+<footer><span>Mimo · MIMO FIT</span><span>Mimo-Fit · batch-ha28</span></footer>
+<button id="mute" aria-label="الصوت">🔊</button>
 <script>
-const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];const PL=[['راحة نشطة: مشي 30 دقيقة','تمدد 10 دقائق'],['ضغط 3×15','سكوات 3×20','بلانك 3×45ث'],['جري 20 دقيقة','حبل نط 5 دقائق'],['أكتاف 3×12','ظهر 3×12','ذراع 3×12'],['سكوات قفز 3×15','لانجز 3×12','كرنش 3×20'],['كارديو خفيف','يوجا 15 دقيقة'],['راحة']];
-const key=d=>d.toISOString().slice(0,10);const wk=()=>{const t=new Date(),s=new Date(t);s.setDate(t.getDate()-t.getDay());return Array.from({length:7},(_,i)=>{const d=new Date(s);d.setDate(s.getDate()+i);return d})};
-let S=store.get('s',{done:{},meals:{}}),sel=new Date().getDay(),W=wk();const save=()=>store.set('s',S);
-function dp(i){const k=key(W[i]),n=PL[i].length,d=(S.done[k]||[]).length;return n?d/n:0}
-function draw(){$('#ds').innerHTML=W.map((d,i)=>`<div class="day ${i==sel?'on':''} ${i==new Date().getDay()?'today':''} ${dp(i)==1?'dn':''}" onclick="sel=${i};draw()"><b>${DN[i].slice(0,3)}</b><small>${d.getDate()}</small>${dp(i)==1?'✅':Math.round(dp(i)*100)+'%'}</div>`).join('');
- const k=key(W[sel]),dn=S.done[k]||[];$('#dt').textContent=DN[sel]+' · '+PL[sel].length+' تمارين';$('#el').innerHTML=PL[sel].map((e,i)=>`<label class="ex ${dn.includes(i)?'dn':''}"><input type="checkbox" ${dn.includes(i)?'checked':''} onchange="chk(${i})"><b>${e}</b></label>`).join('');
- const p=Math.round(dp(new Date().getDay())*100);$('#rg').style.strokeDashoffset=515*(1-p/100);$('#rp').textContent=p+'%';
- let st=0;for(let i=new Date().getDay();i>=0;i--){if(dp(i)==1)st++;else if(i!=new Date().getDay())break}$('#streak').textContent='🔥 سلسلة: '+st+' يوم';
- const ml=S.meals[key(new Date())]||[],tot=ml.reduce((a,b)=>a+b.c,0);$('#ct').textContent=tot+' / 2200';$('#cb').style.width=Math.min(100,tot/22)+'%';$('#ml').innerHTML=ml.map((m,i)=>`<div class="ex"><b style="flex:1">${m.n}</b><span>${m.c}</span><button class="btn ghost sm" onclick="dm(${i})">✕</button></div>`).join('');chart()}
-function chk(i){const k=key(W[sel]),a=S.done[k]||[];S.done[k]=a.includes(i)?a.filter(x=>x!=i):[...a,i];save();draw();if(dp(sel)==1)toast('يوم مكتمل! برافو 💪')}
-function am(){const n=$('#mn').value.trim(),c=+$('#mc').value;if(!n||!c)return toast('اكتب الوجبة والسعرات');const k=key(new Date());(S.meals[k]=S.meals[k]||[]).push({n,c});$('#mn').value=$('#mc').value='';save();draw()}function dm(i){S.meals[key(new Date())].splice(i,1);save();draw()}
-let ts=30,tl=30,ti;function tset(s){ts=tl=s;clearInterval(ti);$('#tb').textContent='▶ ابدأ';sh()}function sh(){$('#tm').textContent=String(Math.floor(tl/60)).padStart(2,'0')+':'+String(tl%60).padStart(2,'0')}
-function tt(){if(ti){clearInterval(ti);ti=0;$('#tb').textContent='▶ كمّل';return}$('#tb').textContent='⏸ إيقاف';ti=setInterval(()=>{tl--;sh();if(tl<=0){clearInterval(ti);ti=0;tl=ts;sh();$('#tb').textContent='▶ ابدأ';toast('⏰ خلص الوقت!')}},1000)}
-function chart(){const c=$('#ch'),r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);const v=W.map((d,i)=>(S.done[key(d)]||[]).length),mx=Math.max(4,...v),bw=w/7;v.forEach((x,i)=>{const bh=x/mx*(h-40),gr=g.createLinearGradient(0,h,0,h-bh);gr.addColorStop(0,'#f97316');gr.addColorStop(1,'#eab308');g.fillStyle=gr;g.beginPath();g.roundRect(i*bw+14,h-24-bh,bw-28,bh,8);g.fill();g.fillStyle='#9aa3bd';g.font='12px Cairo';g.textAlign='center';g.fillText(DN[i].slice(0,3),i*bw+bw/2,h-6)})}
-addEventListener('resize',chart);draw();sh();
-</script></body></html>
+(function(){
+  var on=true, ctx=null;
+  var b=document.getElementById('mute');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return ctx; }
+  function beep(f,d,type){
+    if(!on) return; var c=ac(); if(!c) return;
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.01);
+    g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(d||.15));
+    o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+(d||.15)+.02);
+  }
+  window.MIMO_SFX={beep:beep,on:function(){return on}};
+  window.fitCanvas=function(cv,ratio){
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var w=Math.max(240,cv.clientWidth||cv.parentNode.clientWidth-28);
+    var h=Math.round(w*ratio);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px'; cv.style.width='100%';
+    var cx=cv.getContext('2d'); cx.setTransform(dpr,0,0,dpr,0,0);
+    return {w:w,h:h,cx:cx};
+  };
+  b.onclick=function(){ on=!on; b.textContent=on?'🔊':'🔇'; };
+  window.addEventListener('pointerdown',function(){ac()},{once:true});
+})();
+</script>
+<script>
+addEventListener('scroll',function(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight||1;var p=document.getElementById('prog');if(p)p.style.width=(h.scrollTop/m*100)+'%';},{passive:true});
+var ARD='٠١٢٣٤٥٦٧٨٩';function ar(x){return String(x).replace(/[0-9]/g,function(d){return ARD[+d]})}
+
+var PLAN={
+ 'السبت':[['بنش برس',4,'١٠ عدات',90],['تجديف',3,'١٢ عدة',70],['كتف جانبي',3,'١٢ عدة',50]],
+ 'الأحد':[['سكوات',4,'١٠ عدات',110],['رجل أمامي',3,'١٥ عدة',80],['بطّة',4,'٢٠ عدة',60]],
+ 'الاثنين':[['عقلة',4,'٨ عدات',70],['سحب أرضي',3,'١٢ عدة',65],['بايسبس',3,'١٢ عدة',40]],
+ 'الثلاثاء':[['مشي سريع',1,'٢٥ دقيقة',180]],
+ 'الأربعاء':[['ضغط',4,'١٥ عدة',60],['غطس',3,'١٠ عدات',55],['ترايسبس',3,'١٢ عدة',40]],
+ 'الخميس':[['كارديو خفيف',1,'٢٠ دقيقة',150],['تمدد',1,'١٠ دقايق',30]],
+ 'الجمعة':[['راحة',1,'يوم راحة',0]]
+};
+var days=Object.keys(PLAN), cur=days[0], done={}, kcalToday=0, tLeft=0, tTimer=null, tDur=60;
+try{ done=JSON.parse(localStorage.getItem('mimo-fit-done')||'{}'); }catch(e){ done={}; }
+function save(){ try{ localStorage.setItem('mimo-fit-done',JSON.stringify(done)); }catch(e){} }
+function key(d,i){ return d+':'+i; }
+function renderDays(){
+  document.getElementById('days').innerHTML=days.map(function(d){
+    return '<button class="day '+(d===cur?'on':'')+'" data-d="'+d+'">'+d+'</button>';
+  }).join('');
+  [].forEach.call(document.querySelectorAll('#days button'),function(b){
+    b.onclick=function(){ cur=this.dataset.d; renderDays(); renderList(); };
+  });
+}
+function renderList(){
+  var rows=PLAN[cur];
+  document.getElementById('list').innerHTML=rows.map(function(e,i){
+    var dn=done[key(cur,i)];
+    return '<div class="ex '+(dn?'done':'')+'" data-i="'+i+'"><div><b>'+e[0]+'</b><br><span>'+ar(e[1])+' مجموعات · '+e[2]+' · '+ar(e[3])+' سعر</span></div><span>'+(dn?'خلص':'لسه')+'</span></div>';
+  }).join('');
+  [].forEach.call(document.querySelectorAll('.ex'),function(el){
+    el.onclick=function(){
+      var i=+this.dataset.i, k=key(cur,i);
+      done[k]=!done[k]; save(); renderList(); stats();
+      MIMO_SFX.beep(done[k]?680:380,.06,'square');
+    };
+  });
+  stats();
+}
+function stats(){
+  var rows=PLAN[cur], n=0, kcal=0;
+  rows.forEach(function(e,i){ if(done[key(cur,i)]){ n++; kcal+=e[3]; } });
+  document.getElementById('kw').textContent=ar(n);
+  document.getElementById('kc').textContent=ar(kcal);
+  document.getElementById('kp').textContent=ar(Math.round(n/rows.length*100))+'٪';
+}
+function showTime(){
+  var m=Math.floor(tLeft/60), s=tLeft%60;
+  document.getElementById('tt').textContent=ar(m)+':'+(s<10?'٠':'')+ar(s);
+}
+document.getElementById('t30').onclick=function(){ tDur=30; tLeft=30; showTime(); };
+document.getElementById('t60').onclick=function(){ tDur=60; tLeft=60; showTime(); };
+document.getElementById('t120').onclick=function(){ tDur=120; tLeft=120; showTime(); };
+document.getElementById('tb').onclick=function(){
+  if(tTimer) return;
+  if(!tLeft) tLeft=tDur;
+  tTimer=setInterval(function(){
+    tLeft--; showTime();
+    if(tLeft<=0){ clearInterval(tTimer); tTimer=null; MIMO_SFX.beep(880,.25,'triangle'); }
+  },1000);
+};
+document.getElementById('tstop').onclick=function(){ if(tTimer) clearInterval(tTimer); tTimer=null; };
+renderDays(); renderList(); showTime();
+window.__ok=1; window.__probe={days:days.length};
+
+</script>
+</body>
+</html>
